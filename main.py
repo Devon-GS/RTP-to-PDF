@@ -34,6 +34,10 @@ def create_pdf(file, file_name):
 	# Save the PDF
 	name = file_name[:-4]
 	pdf.output(f'3.PDF Files/{name}.pdf')
+
+	# Remove .txt file from text files converted
+	os.remove(f'2.Text Files Converted/{file_name}')
+	print(f'Delete {file_name}')
 	
 # PROGRAM
 # Create folders
@@ -42,11 +46,14 @@ text_files_convert = os.path.exists('2.Text Files Converted')
 pdf_folder = os.path.exists('3.PDF Files')
 
 if files_to_convert == False:
-    os.mkdir('1.Files To Convert')
+	os.mkdir('1.Files To Convert')
+	print('Made folder Files To Convert')
 if text_files_convert == False:
-    os.mkdir('2.Text Files Converted')
+	os.mkdir('2.Text Files Converted')
+	print('Made folder Text Files Converted')
 if pdf_folder == False:
-    os.mkdir('3.PDF Files')
+	os.mkdir('3.PDF Files')
+	print('Made folder PDF Files')
 
 try:
 	# Convert .rpt to .txt
@@ -55,6 +62,8 @@ try:
 	for file in files:
 		convert = f'1.Files To Convert/{file}'
 		convert_to_txt(convert, file)
+		print(f'Converted {file} to txt')
+
 
 	# Convert .txt to .pdf
 	to_pdf = os.listdir('2.Text Files Converted')
@@ -62,6 +71,7 @@ try:
 	for file in to_pdf:
 		convert = f'2.Text Files Converted/{file}'
 		create_pdf(convert, file)
+		print(f'Converted {file} to PDF')
 
 	messagebox.showinfo(title="Processing Done", message='Program finished processing files to pdf')
 except Exception as error:
